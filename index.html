@@ -1,0 +1,3191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>劳保服经销商订货对账系统</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            background-color: #333;
+            color: #fff;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            font-size: 24px;
+        }
+        
+        .header .user-info {
+            display: flex;
+            align-items: center;
+        }
+        
+        .header .user-info span {
+            margin-right: 15px;
+        }
+        
+        .header .user-info button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        .header .user-info button:hover {
+            background-color: #45a049;
+        }
+        
+        .login-container {
+            max-width: 400px;
+            margin: 100px auto;
+            padding: 30px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .login-container h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: #45a049;
+        }
+        
+        .btn-secondary {
+            background-color: #6c757d;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+        
+        .btn-danger {
+            background-color: #dc3545;
+        }
+        
+        .btn-danger:hover {
+            background-color: #c82333;
+        }
+        
+        .btn-warning {
+            background-color: #ffc107;
+            color: #212529;
+        }
+        
+        .btn-warning:hover {
+            background-color: #e0a800;
+        }
+        
+        .nav {
+            background-color: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav ul {
+            list-style: none;
+            display: flex;
+            gap: 15px;
+        }
+        
+        .nav ul li a {
+            text-decoration: none;
+            color: #333;
+            padding: 8px 16px;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        
+        .nav ul li a:hover,
+        .nav ul li a.active {
+            background-color: #f0f0f0;
+        }
+        
+        .content {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .content h2 {
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        .table th,
+        .table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .table th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+        
+        .table tr:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .card {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+        }
+        
+        .card h3 {
+            margin-bottom: 15px;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .product-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            transition: box-shadow 0.3s;
+        }
+        
+        .product-card:hover {
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .product-card h3 {
+            margin-bottom: 10px;
+        }
+        
+        .product-card .price {
+            font-size: 18px;
+            font-weight: bold;
+            color: #e74c3c;
+            margin-bottom: 15px;
+        }
+        
+        .product-card .quantity {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .product-card .quantity button {
+            width: 30px;
+            height: 30px;
+            border: 1px solid #ddd;
+            background-color: #f0f0f0;
+            cursor: pointer;
+        }
+        
+        .product-card .quantity input {
+            width: 50px;
+            height: 30px;
+            text-align: center;
+            border: 1px solid #ddd;
+            border-left: none;
+            border-right: none;
+        }
+        
+        .order-summary {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+            border: 1px solid #ddd;
+        }
+        
+        .order-summary h3 {
+            margin-bottom: 15px;
+        }
+        
+        .order-summary .row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .order-summary .total {
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #ddd;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.4);
+        }
+        
+        .modal-content {
+            background-color: #fefefe;
+            margin: 15% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 600px;
+            border-radius: 8px;
+        }
+        
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .close:hover,
+        .close:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        
+        .alert {
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 1px solid transparent;
+            border-radius: 4px;
+        }
+        
+        .alert-success {
+            color: #155724;
+            background-color: #d4edda;
+            border-color: #c3e6cb;
+        }
+        
+        .alert-danger {
+            color: #721c24;
+            background-color: #f8d7da;
+            border-color: #f5c6cb;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .badge-success {
+            background-color: #28a745;
+            color: white;
+        }
+        
+        .badge-warning {
+            background-color: #ffc107;
+            color: #212529;
+        }
+        
+        .badge-danger {
+            background-color: #dc3545;
+            color: white;
+        }
+        
+        .badge-info {
+            background-color: #17a2b8;
+            color: white;
+        }
+        
+        .filter-form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+        }
+        
+        .filter-form .form-group {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .filter-form .btn {
+            align-self: flex-end;
+            min-width: 100px;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 15px;
+            }
+            
+            .header h1 {
+                font-size: 20px;
+                margin-bottom: 10px;
+            }
+            
+            .header .user-info {
+                margin-top: 10px;
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .nav ul {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .nav ul li a {
+                padding: 12px 20px;
+                font-size: 16px;
+                display: block;
+            }
+            
+            .grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .filter-form {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .filter-form .form-group {
+                width: 100%;
+            }
+            
+            .form-group {
+                margin-bottom: 20px;
+            }
+            
+            .form-group label {
+                display: block;
+                margin-bottom: 8px;
+                font-size: 16px;
+                font-weight: bold;
+            }
+            
+            .form-group input,
+            .form-group select,
+            .form-group textarea {
+                width: 100%;
+                padding: 12px;
+                font-size: 16px;
+                border: 2px solid #ddd;
+                border-radius: 8px;
+            }
+            
+            .form-group textarea {
+                min-height: 120px;
+            }
+            
+            .btn {
+                padding: 14px 24px;
+                font-size: 16px;
+                border-radius: 8px;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                width: 100%;
+                margin-bottom: 10px;
+            }
+            
+            .btn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            }
+            
+            .btn-primary {
+                background-color: #007bff;
+                color: white;
+                border: none;
+            }
+            
+            .btn-secondary {
+                background-color: #6c757d;
+                color: white;
+                border: none;
+            }
+            
+            .quantity button {
+                width: 40px;
+                height: 40px;
+                font-size: 18px;
+                border: 2px solid #ddd;
+                border-radius: 8px;
+                background-color: #f8f9fa;
+                cursor: pointer;
+            }
+            
+            .quantity input {
+                width: 80px;
+                height: 40px;
+                font-size: 16px;
+                text-align: center;
+                border: 2px solid #ddd;
+                border-radius: 8px;
+            }
+            
+            .product-card {
+                padding: 20px;
+                border-radius: 12px;
+                box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+                margin-bottom: 20px;
+            }
+            
+            .product-card h3 {
+                font-size: 18px;
+                margin-bottom: 10px;
+            }
+            
+            .product-card .price {
+                font-size: 20px;
+                font-weight: bold;
+                margin-bottom: 15px;
+            }
+            
+            .order-summary {
+                padding: 20px;
+                border-radius: 12px;
+                box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+                margin-top: 20px;
+            }
+            
+            .order-summary h3 {
+                font-size: 18px;
+                margin-bottom: 15px;
+            }
+            
+            .order-summary .row {
+                margin-bottom: 10px;
+                font-size: 16px;
+            }
+            
+            .order-summary .total {
+                font-size: 18px;
+                font-weight: bold;
+                margin-top: 15px;
+                padding-top: 15px;
+                border-top: 2px solid #ddd;
+            }
+            
+            .payment-page {
+                padding: 20px;
+            }
+            
+            .payment-page h2 {
+                font-size: 22px;
+                margin-bottom: 20px;
+            }
+            
+            .payment-info {
+                padding: 20px;
+                border-radius: 12px;
+                box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+                margin-bottom: 20px;
+            }
+            
+            .payment-info h3 {
+                font-size: 18px;
+                margin-bottom: 15px;
+            }
+            
+            .payment-info .row {
+                margin-bottom: 10px;
+                font-size: 16px;
+            }
+            
+            .payment-info .total {
+                font-size: 18px;
+                font-weight: bold;
+                margin-top: 15px;
+                padding-top: 15px;
+                border-top: 2px solid #ddd;
+            }
+            
+            .payment-form {
+                padding: 20px;
+                border-radius: 12px;
+                box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            }
+            
+            .payment-form h3 {
+                font-size: 18px;
+                margin-bottom: 15px;
+            }
+            
+            .qr-code {
+                width: 200px;
+                height: 200px;
+                margin: 20px auto;
+            }
+            
+            .order-list {
+                padding: 20px;
+            }
+            
+            .order-list h2 {
+                font-size: 22px;
+                margin-bottom: 20px;
+            }
+            
+            .order-item {
+                padding: 20px;
+                border-radius: 12px;
+                box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+                margin-bottom: 20px;
+            }
+            
+            .order-item h3 {
+                font-size: 18px;
+                margin-bottom: 10px;
+            }
+            
+            .order-item .row {
+                margin-bottom: 8px;
+                font-size: 16px;
+            }
+            
+            .order-item .total {
+                font-size: 18px;
+                font-weight: bold;
+                margin-top: 10px;
+                padding-top: 10px;
+                border-top: 2px solid #ddd;
+            }
+            
+            .order-item .actions {
+                margin-top: 15px;
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .order-item .actions .btn {
+                width: 100%;
+                margin-right: 0;
+                margin-bottom: 10px;
+            }
+            
+            .modal-content {
+                width: 95%;
+                max-width: 500px;
+                padding: 20px;
+                border-radius: 12px;
+                box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+                margin: 20% auto;
+            }
+            
+            .modal-content h2 {
+                font-size: 20px;
+                margin-bottom: 20px;
+            }
+            
+            .modal-content .row {
+                margin-bottom: 12px;
+                font-size: 16px;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .modal-content .row strong {
+                min-width: 120px;
+                margin-bottom: 5px;
+            }
+            
+            .dashboard {
+                padding: 20px;
+            }
+            
+            .dashboard h2 {
+                font-size: 22px;
+                margin-bottom: 20px;
+            }
+            
+            .dashboard-stats {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .stat-card {
+                padding: 20px;
+                border-radius: 12px;
+                box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            }
+            
+            .stat-card h3 {
+                font-size: 18px;
+                margin-bottom: 10px;
+            }
+            
+            .stat-card .value {
+                font-size: 24px;
+                font-weight: bold;
+            }
+            
+            .admin-dashboard {
+                padding: 20px;
+            }
+            
+            .admin-dashboard h2 {
+                font-size: 22px;
+                margin-bottom: 20px;
+            }
+            
+            .admin-dashboard .grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .admin-card {
+                padding: 20px;
+                border-radius: 12px;
+                box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            }
+            
+            .admin-card h3 {
+                font-size: 18px;
+                margin-bottom: 15px;
+            }
+            
+            .admin-card .btn {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+            
+            .table-container {
+                overflow-x: auto;
+                margin-bottom: 20px;
+            }
+            
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                font-size: 14px;
+            }
+            
+            th, td {
+                padding: 10px;
+                text-align: left;
+                border-bottom: 1px solid #ddd;
+                font-size: 14px;
+            }
+            
+            th {
+                background-color: #f8f9fa;
+                font-weight: bold;
+                white-space: nowrap;
+            }
+            
+            tr:hover {
+                background-color: #f5f5f5;
+            }
+            
+            .form-container {
+                padding: 20px;
+            }
+            
+            .form-container h2 {
+                font-size: 22px;
+                margin-bottom: 20px;
+            }
+            
+            .form-container .form-group {
+                margin-bottom: 20px;
+            }
+            
+            .form-container .form-group label {
+                display: block;
+                margin-bottom: 8px;
+                font-size: 16px;
+                font-weight: bold;
+            }
+            
+            .form-container .form-group input,
+            .form-container .form-group select,
+            .form-container .form-group textarea {
+                width: 100%;
+                padding: 12px;
+                font-size: 16px;
+                border: 2px solid #ddd;
+                border-radius: 8px;
+            }
+            
+            .form-container .form-group textarea {
+                min-height: 120px;
+            }
+            
+            .form-container .btn {
+                margin-right: 0;
+                margin-bottom: 10px;
+                width: 100%;
+            }
+            
+            .reconciliation {
+                padding: 20px;
+            }
+            
+            .reconciliation h2 {
+                font-size: 22px;
+                margin-bottom: 20px;
+            }
+            
+            .reconciliation-filters {
+                padding: 20px;
+                border-radius: 12px;
+                box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+                margin-bottom: 20px;
+            }
+            
+            .reconciliation-filters h3 {
+                font-size: 18px;
+                margin-bottom: 15px;
+            }
+            
+            .reconciliation-results {
+                padding: 20px;
+                border-radius: 12px;
+                box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            }
+            
+            .reconciliation-results h3 {
+                font-size: 18px;
+                margin-bottom: 15px;
+            }
+            
+            .reconciliation-results table {
+                width: 100%;
+                border-collapse: collapse;
+            }
+            
+            .reconciliation-results th,
+            .reconciliation-results td {
+                padding: 10px;
+                text-align: left;
+                border-bottom: 1px solid #ddd;
+                font-size: 14px;
+            }
+            
+            .reconciliation-results th {
+                background-color: #f8f9fa;
+                font-weight: bold;
+                white-space: nowrap;
+            }
+            
+            .reconciliation-results tr:hover {
+                background-color: #f5f5f5;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 登录页面 -->
+    <div id="login-page" class="login-container">
+        <h2>登录</h2>
+        <div id="login-alert" class="alert" style="display: none;"></div>
+        <form id="login-form">
+            <div class="form-group">
+                <label for="username">用户名</label>
+                <input type="text" id="username" name="username" required>
+            </div>
+            <div class="form-group">
+                <label for="password">密码</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            <button type="submit" class="btn">登录</button>
+        </form>
+    </div>
+
+    <!-- 主页面 -->
+    <div id="main-page" style="display: none;">
+        <!-- 头部 -->
+        <div class="header">
+            <h1>劳保服经销商订货对账系统</h1>
+            <div class="user-info">
+                <span id="current-user"></span>
+                <button id="logout-btn">退出登录</button>
+            </div>
+        </div>
+
+        <!-- 导航 -->
+        <div class="nav">
+            <ul id="nav-menu">
+                <!-- 动态生成导航菜单 -->
+            </ul>
+        </div>
+
+        <!-- 内容区域 -->
+        <div class="container">
+            <!-- 管理员页面 -->
+            <div id="admin-dashboard" style="display: none;">
+                <div class="content">
+                    <h2>厂家管理员后台</h2>
+                    <div class="grid">
+                        <div class="card">
+                            <h3>账号管理</h3>
+                            <p>创建和管理经销商账号</p>
+                            <button class="btn" onclick="showPage('account-management')">进入</button>
+                        </div>
+                        <div class="card">
+                            <h3>商品管理</h3>
+                            <p>配置和管理商品信息</p>
+                            <button class="btn" onclick="showPage('product-management')">进入</button>
+                        </div>
+                        <div class="card">
+                            <h3>费用模板</h3>
+                            <p>设置快递费和刺绣费模板</p>
+                            <button class="btn" onclick="showPage('fee-templates')">进入</button>
+                        </div>
+                        <div class="card">
+                            <h3>收款码管理</h3>
+                            <p>配置和管理收款码</p>
+                            <button class="btn" onclick="showPage('payment-codes')">进入</button>
+                        </div>
+                        <div class="card">
+                            <h3>订单管理</h3>
+                            <p>查看和管理所有订单</p>
+                            <button class="btn" onclick="showPage('order-management')">进入</button>
+                        </div>
+                        <div class="card">
+                            <h3>对账报表</h3>
+                            <p>导出和查看对账报表</p>
+                            <button class="btn" onclick="showPage('reconciliation')">进入</button>
+                        </div>
+                        <div class="card">
+                            <h3>数据管理</h3>
+                            <p>备份和恢复系统数据</p>
+                            <button class="btn" onclick="backupData()">数据备份</button>
+                            <button class="btn" onclick="document.getElementById('restore-file').click()">数据恢复</button>
+                            <input type="file" id="restore-file" accept=".json" style="display: none;" onchange="restoreData(event)">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 经销商页面 -->
+            <div id="dealer-dashboard" style="display: none;">
+                <div class="content">
+                    <h2>经销商订货系统</h2>
+                    <div class="grid">
+                        <div class="card">
+                            <h3>订货</h3>
+                            <p>选择商品并下单</p>
+                            <button class="btn" onclick="showPage('place-order')">进入</button>
+                        </div>
+                        <div class="card">
+                            <h3>历史订单</h3>
+                            <p>查看历史订单记录</p>
+                            <button class="btn" onclick="showPage('order-history')">进入</button>
+                        </div>
+                        <div class="card">
+                            <h3>对账明细</h3>
+                            <p>查看个人对账明细</p>
+                            <button class="btn" onclick="showPage('dealer-reconciliation')">进入</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 账号管理页面 -->
+            <div id="account-management" style="display: none;">
+                <div class="content">
+                    <h2>账号管理</h2>
+                    <button class="btn btn-secondary" onclick="showPage('admin-dashboard')">返回</button>
+                    <button class="btn" onclick="openAddAccountModal()" style="margin-left: 10px;">添加账号</button>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>用户名</th>
+                                <th>角色</th>
+                                <th>状态</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="account-list">
+                            <!-- 动态生成账号列表 -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 商品管理页面 -->
+            <div id="product-management" style="display: none;">
+                <div class="content">
+                    <h2>商品管理</h2>
+                    <button class="btn btn-secondary" onclick="showPage('admin-dashboard')">返回</button>
+                    <button class="btn" onclick="openAddProductModal()" style="margin-left: 10px;">添加商品</button>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>商品名称</th>
+                                <th>规格</th>
+                                <th>单价</th>
+                                <th>图片</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="product-list">
+                            <!-- 动态生成商品列表 -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 费用模板页面 -->
+            <div id="fee-templates" style="display: none;">
+                <div class="content">
+                    <h2>费用模板</h2>
+                    <button class="btn btn-secondary" onclick="showPage('admin-dashboard')">返回</button>
+                    
+                    <h3>快递费模板</h3>
+                    <button class="btn" onclick="openAddShippingFeeModal()" style="margin-left: 10px;">添加快递费模板</button>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>地区</th>
+                                <th>阶梯价格</th>
+                                <th>包邮规则</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="shipping-fee-list">
+                            <!-- 动态生成快递费模板列表 -->
+                        </tbody>
+                    </table>
+
+                    <h3>刺绣费模板</h3>
+                    <button class="btn" onclick="openAddEmbroideryFeeModal()" style="margin-left: 10px;">添加刺绣费模板</button>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>模板名称</th>
+                                <th>模式</th>
+                                <th>规则</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="embroidery-fee-list">
+                            <!-- 动态生成刺绣费模板列表 -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 收款码管理页面 -->
+            <div id="payment-codes" style="display: none;">
+                <div class="content">
+                    <h2>收款码管理</h2>
+                    <button class="btn btn-secondary" onclick="showPage('admin-dashboard')">返回</button>
+                    <button class="btn" onclick="openAddPaymentCodeModal()" style="margin-left: 10px;">添加收款码</button>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>支付方式</th>
+                                <th>账号</th>
+                                <th>二维码</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="payment-code-list">
+                            <!-- 动态生成收款码列表 -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 订单管理页面 -->
+            <div id="order-management" style="display: none;">
+                <div class="content">
+                    <h2>订单管理</h2>
+                    <button class="btn btn-secondary" onclick="showPage('admin-dashboard')">返回</button>
+                    
+                    <div class="filter-form">
+                        <div class="form-group">
+                            <label for="order-filter-dealer">经销商</label>
+                            <select id="order-filter-dealer">
+                                <option value="">全部</option>
+                                <!-- 动态生成经销商选项 -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="order-filter-status">订单状态</label>
+                            <select id="order-filter-status">
+                                <option value="">全部</option>
+                                <option value="待付款">待付款</option>
+                                <option value="待审核">待审核</option>
+                                <option value="待发货">待发货</option>
+                                <option value="已发货">已发货</option>
+                                <option value="已完成">已完成</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="order-filter-payment">付款状态</label>
+                            <select id="order-filter-payment">
+                                <option value="">全部</option>
+                                <option value="已到账">已到账</option>
+                                <option value="未到账">未到账</option>
+                            </select>
+                        </div>
+                        <button class="btn" onclick="filterOrders()">筛选</button>
+                    </div>
+
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>订单号</th>
+                                <th>经销商</th>
+                                <th>下单时间</th>
+                                <th>总金额</th>
+                                <th>订单状态</th>
+                                <th>付款状态</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="order-list">
+                            <!-- 动态生成订单列表 -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 对账报表页面 -->
+            <div id="reconciliation" style="display: none;">
+                <div class="content">
+                    <h2>对账报表</h2>
+                    <button class="btn btn-secondary" onclick="showPage('admin-dashboard')">返回</button>
+                    
+                    <div class="filter-form">
+                        <div class="form-group">
+                            <label for="reconciliation-filter-start">开始日期</label>
+                            <input type="date" id="reconciliation-filter-start">
+                        </div>
+                        <div class="form-group">
+                            <label for="reconciliation-filter-end">结束日期</label>
+                            <input type="date" id="reconciliation-filter-end">
+                        </div>
+                        <div class="form-group">
+                            <label for="reconciliation-filter-dealer">经销商</label>
+                            <select id="reconciliation-filter-dealer">
+                                <option value="">全部</option>
+                                <!-- 动态生成经销商选项 -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="reconciliation-filter-payment">付款状态</label>
+                            <select id="reconciliation-filter-payment">
+                                <option value="">全部</option>
+                                <option value="已到账">已到账</option>
+                                <option value="未到账">未到账</option>
+                            </select>
+                        </div>
+                        <button class="btn" onclick="filterReconciliation()">筛选</button>
+                        <button class="btn btn-secondary" onclick="exportExcel()">导出Excel</button>
+                    </div>
+
+                    <div id="reconciliation-result">
+                        <!-- 动态生成对账结果 -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- 订货页面 -->
+            <div id="place-order" style="display: none;">
+                <div class="content">
+                    <h2>订货</h2>
+                    <button class="btn btn-secondary" onclick="showPage('dealer-dashboard')">返回</button>
+                    
+                    <div class="form-group">
+                        <label for="order-region">收货省份</label>
+                        <select id="order-region" onchange="updateOrderSummary()">
+                            <option value="">请选择省份</option>
+                            <option value="北京">北京</option>
+                            <option value="上海">上海</option>
+                            <option value="广东">广东</option>
+                            <option value="江苏">江苏</option>
+                            <option value="浙江">浙江</option>
+                            <option value="山东">山东</option>
+                            <option value="河南">河南</option>
+                            <option value="四川">四川</option>
+                            <option value="湖北">湖北</option>
+                            <option value="河北">河北</option>
+                            <option value="湖南">湖南</option>
+                            <option value="安徽">安徽</option>
+                            <option value="福建">福建</option>
+                            <option value="辽宁">辽宁</option>
+                            <option value="陕西">陕西</option>
+                            <option value="江西">江西</option>
+                            <option value="云南">云南</option>
+                            <option value="黑龙江">黑龙江</option>
+                            <option value="吉林">吉林</option>
+                            <option value="山西">山西</option>
+                            <option value="广西">广西</option>
+                            <option value="重庆">重庆</option>
+                            <option value="天津">天津</option>
+                            <option value="贵州">贵州</option>
+                            <option value="甘肃">甘肃</option>
+                            <option value="内蒙古">内蒙古</option>
+                            <option value="宁夏">宁夏</option>
+                            <option value="新疆">新疆</option>
+                            <option value="青海">青海</option>
+                            <option value="西藏">西藏</option>
+                            <option value="海南">海南</option>
+                            <option value="香港">香港</option>
+                            <option value="澳门">澳门</option>
+                            <option value="台湾">台湾</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="embroidery-template">刺绣费模板</label>
+                        <select id="embroidery-template" onchange="updateOrderSummary()">
+                            <option value="">无刺绣</option>
+                            <!-- 动态生成刺绣费模板选项 -->
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="order-remark">定制需求备注</label>
+                        <textarea id="order-remark" rows="4" placeholder="请填写印字/刺绣要求等定制需求"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="logo-upload">上传logo源文件</label>
+                        <input type="file" id="logo-upload" accept=".jpg,.jpeg,.png,.gif,.pdf">
+                    </div>
+                    
+                    <div class="grid" id="product-grid">
+                        <!-- 动态生成商品列表 -->
+                    </div>
+
+                    <div class="order-summary">
+                        <h3>订单汇总</h3>
+                        <div class="row">
+                            <span>基础货款:</span>
+                            <span id="base-amount">¥0.00</span>
+                        </div>
+                        <div class="row">
+                            <span>快递费:</span>
+                            <span id="shipping-amount">¥0.00</span>
+                        </div>
+                        <div class="row">
+                            <span>刺绣费:</span>
+                            <span id="embroidery-amount">¥0.00</span>
+                        </div>
+                        <div class="row total">
+                            <span>应付总金额:</span>
+                            <span id="total-amount">¥0.00</span>
+                        </div>
+                        <button class="btn" onclick="proceedToPayment()">提交订单</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 历史订单页面 -->
+            <div id="order-history" style="display: none;">
+                <div class="content">
+                    <h2>历史订单</h2>
+                    <button class="btn btn-secondary" onclick="showPage('dealer-dashboard')">返回</button>
+                    
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>订单号</th>
+                                <th>下单时间</th>
+                                <th>总金额</th>
+                                <th>订单状态</th>
+                                <th>付款状态</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dealer-order-list">
+                            <!-- 动态生成订单列表 -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 经销商对账明细页面 -->
+            <div id="dealer-reconciliation" style="display: none;">
+                <div class="content">
+                    <h2>对账明细</h2>
+                    <button class="btn btn-secondary" onclick="showPage('dealer-dashboard')">返回</button>
+                    
+                    <div class="filter-form">
+                        <div class="form-group">
+                            <label for="dealer-reconciliation-filter-start">开始日期</label>
+                            <input type="date" id="dealer-reconciliation-filter-start">
+                        </div>
+                        <div class="form-group">
+                            <label for="dealer-reconciliation-filter-end">结束日期</label>
+                            <input type="date" id="dealer-reconciliation-filter-end">
+                        </div>
+                        <button class="btn" onclick="filterDealerReconciliation()">筛选</button>
+                    </div>
+
+                    <div id="dealer-reconciliation-result">
+                        <!-- 动态生成对账结果 -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 添加账号模态框 -->
+    <div id="add-account-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>添加账号</h3>
+            <form id="add-account-form">
+                <div class="form-group">
+                    <label for="account-username">用户名</label>
+                    <input type="text" id="account-username" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="account-password">密码</label>
+                    <input type="password" id="account-password" name="password" required>
+                </div>
+                <div class="form-group">
+                    <label for="account-role">角色</label>
+                    <select id="account-role" name="role">
+                        <option value="dealer">经销商</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn">保存</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 添加商品模态框 -->
+    <div id="add-product-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>添加商品</h3>
+            <form id="add-product-form">
+                <div class="form-group">
+                    <label for="product-name">商品名称</label>
+                    <input type="text" id="product-name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="product-spec">规格</label>
+                    <input type="text" id="product-spec" name="spec" required>
+                </div>
+                <div class="form-group">
+                    <label for="product-price">单价</label>
+                    <input type="number" id="product-price" name="price" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="product-image">商品图片</label>
+                    <input type="file" id="product-image" name="image" accept=".jpg,.jpeg,.png,.gif">
+                </div>
+                <button type="submit" class="btn">保存</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 添加快递费模板模态框 -->
+    <div id="add-shipping-fee-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>添加快递费模板</h3>
+            <form id="add-shipping-fee-form">
+                <div class="form-group">
+                    <label for="shipping-region">地区</label>
+                    <input type="text" id="shipping-region" name="region" required>
+                </div>
+                <div class="form-group">
+                    <label for="shipping-rules">阶梯价格</label>
+                    <textarea id="shipping-rules" name="rules" placeholder="例如: 1-5件:10元, 6-10件:15元" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="shipping-free">包邮规则</label>
+                    <input type="text" id="shipping-free" name="free" placeholder="例如: 满10件包邮 或 满200元包邮">
+                </div>
+                <button type="submit" class="btn">保存</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 添加刺绣费模板模态框 -->
+    <div id="add-embroidery-fee-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>添加刺绣费模板</h3>
+            <form id="add-embroidery-fee-form">
+                <div class="form-group">
+                    <label for="embroidery-name">模板名称</label>
+                    <input type="text" id="embroidery-name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="embroidery-mode">模式</label>
+                    <select id="embroidery-mode" name="mode">
+                        <option value="fixed">固定版费+单件刺绣费</option>
+                        <option value="per-piece">纯单件按件收费</option>
+                        <option value="per-position">按刺绣位置分别定价</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="embroidery-rules">规则</label>
+                    <textarea id="embroidery-rules" name="rules" placeholder="根据模式填写规则" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="embroidery-free">免版费规则</label>
+                    <input type="text" id="embroidery-free" name="free" placeholder="例如: 满10件免版费">
+                </div>
+                <button type="submit" class="btn">保存</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 添加收款码模态框 -->
+    <div id="add-payment-code-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>添加收款码</h3>
+            <form id="add-payment-code-form">
+                <div class="form-group">
+                    <label for="payment-method">支付方式</label>
+                    <input type="text" id="payment-method" name="method" required>
+                </div>
+                <div class="form-group">
+                    <label for="payment-account">账号</label>
+                    <input type="text" id="payment-account" name="account" required>
+                </div>
+                <div class="form-group">
+                    <label for="payment-qr">二维码</label>
+                    <input type="file" id="payment-qr" name="qr" accept=".jpg,.jpeg,.png,.gif">
+                </div>
+                <button type="submit" class="btn">保存</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 订单详情模态框 -->
+    <div id="order-detail-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>订单详情</h3>
+            <div id="order-detail-content">
+                <!-- 动态生成订单详情 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 付款页面 -->
+    <div id="payment-page" style="display: none;">
+        <div class="content">
+            <h2>付款</h2>
+            <button class="btn btn-secondary" onclick="showPage('place-order')">返回</button>
+            
+            <div class="card">
+                <h3>应付金额</h3>
+                <p id="payment-amount" style="font-size: 24px; font-weight: bold; color: #e74c3c;"></p>
+            </div>
+
+            <div class="card">
+                <h3>收款信息</h3>
+                <div id="payment-info">
+                    <!-- 动态生成收款信息 -->
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>上传付款凭证</h3>
+                <form id="payment-form">
+                    <div class="form-group">
+                        <label for="payment-time">付款时间</label>
+                        <input type="datetime-local" id="payment-time" name="time" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="payment-proof">付款凭证</label>
+                        <input type="file" id="payment-proof" name="proof" accept="image/*" required>
+                    </div>
+                    <button type="submit" class="btn">提交订单</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 系统数据
+        let systemData = {
+            users: [
+                { id: 1, username: 'admin', password: 'admin123', role: 'admin', status: 'active' }
+            ],
+            products: [
+                { id: 1, name: '劳保服', spec: 'M', price: 80 },
+                { id: 2, name: '劳保服', spec: 'L', price: 85 },
+                { id: 3, name: '劳保服', spec: 'XL', price: 90 },
+                { id: 4, name: '劳保鞋', spec: '40', price: 120 },
+                { id: 5, name: '劳保鞋', spec: '41', price: 120 },
+                { id: 6, name: '劳保鞋', spec: '42', price: 120 }
+            ],
+            shippingFees: [
+                { id: 1, region: '北京', rules: '1-5件:10元, 6-10件:15元, 11件以上:20元', free: '满10件包邮' },
+                { id: 2, region: '上海', rules: '1-5件:12元, 6-10件:18元, 11件以上:25元', free: '满8件包邮' }
+            ],
+            embroideryFees: [
+                { id: 1, name: '标准刺绣', mode: 'fixed', rules: '版费:50元, 单件:5元', free: '满10件免版费' },
+                { id: 2, name: '简单刺绣', mode: 'per-piece', rules: '单件:3元', free: '' },
+                { id: 3, name: '复杂刺绣', mode: 'per-position', rules: '胸口:5元, 袖子:3元, 后背:8元', free: '' }
+            ],
+            paymentCodes: [
+                { id: 1, method: '微信', account: 'wechat123', qr: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=WeChat%20QR%20code%20for%20payment&image_size=square' },
+                { id: 2, method: '支付宝', account: 'alipay123', qr: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Alipay%20QR%20code%20for%20payment&image_size=square' }
+            ],
+            orders: []
+        };
+
+        // 当前用户
+        let currentUser = null;
+        // 当前订单
+        let currentOrder = null;
+
+        // 初始化系统
+        function initSystem() {
+            // 从本地存储加载数据
+            loadData();
+            // 绑定事件
+            bindEvents();
+        }
+
+        // 从本地存储加载数据
+        function loadData() {
+            const savedData = localStorage.getItem('laborProtectiveSystem');
+            if (savedData) {
+                systemData = JSON.parse(savedData);
+            }
+        }
+
+        // 保存数据到本地存储
+        function saveData() {
+            localStorage.setItem('laborProtectiveSystem', JSON.stringify(systemData));
+        }
+
+        // 备份数据
+        function backupData() {
+            const dataStr = JSON.stringify(systemData, null, 2);
+            const dataBlob = new Blob([dataStr], { type: 'application/json' });
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(dataBlob);
+            link.setAttribute('href', url);
+            link.setAttribute('download', `系统数据备份_${new Date().toISOString().slice(0, 10)}.json`);
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            alert('数据备份成功，请保存好备份文件');
+        }
+
+        // 恢复数据
+        function restoreData(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const restoredData = JSON.parse(e.target.result);
+                    if (confirm('确定要恢复数据吗？这将覆盖当前系统中的所有数据。')) {
+                        systemData = restoredData;
+                        saveData();
+                        alert('数据恢复成功，请刷新页面以应用更改');
+                        // 刷新页面
+                        location.reload();
+                    }
+                } catch (error) {
+                    alert('备份文件格式错误，无法恢复数据');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        // 绑定事件
+        function bindEvents() {
+            // 登录表单提交
+            document.getElementById('login-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                login();
+            });
+
+            // 退出登录
+            document.getElementById('logout-btn').addEventListener('click', logout);
+
+            // 关闭模态框
+            const closeButtons = document.querySelectorAll('.close');
+            closeButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const modal = this.closest('.modal');
+                    modal.style.display = 'none';
+                });
+            });
+
+            // 点击模态框外部关闭
+            window.addEventListener('click', function(e) {
+                const modals = document.querySelectorAll('.modal');
+                modals.forEach(modal => {
+                    if (e.target == modal) {
+                        modal.style.display = 'none';
+                    }
+                });
+            });
+
+            // 添加账号表单提交
+            document.getElementById('add-account-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                addAccount();
+            });
+
+            // 添加商品表单提交
+            document.getElementById('add-product-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                addProduct();
+            });
+
+            // 添加快递费模板表单提交
+            document.getElementById('add-shipping-fee-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                addShippingFee();
+            });
+
+            // 添加刺绣费模板表单提交
+            document.getElementById('add-embroidery-fee-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                addEmbroideryFee();
+            });
+
+            // 添加收款码表单提交
+            document.getElementById('add-payment-code-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                addPaymentCode();
+            });
+
+            // 付款表单提交
+            document.getElementById('payment-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                submitOrder();
+            });
+        }
+
+        // 登录
+        function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const alert = document.getElementById('login-alert');
+
+            const user = systemData.users.find(u => u.username === username && u.password === password);
+            if (user) {
+                if (user.status === 'active') {
+                    currentUser = user;
+                    showMainPage();
+                } else {
+                    alert.className = 'alert alert-danger';
+                    alert.textContent = '账号已被禁用';
+                    alert.style.display = 'block';
+                }
+            } else {
+                alert.className = 'alert alert-danger';
+                alert.textContent = '用户名或密码错误';
+                alert.style.display = 'block';
+            }
+        }
+
+        // 退出登录
+        function logout() {
+            currentUser = null;
+            document.getElementById('login-page').style.display = 'block';
+            document.getElementById('main-page').style.display = 'none';
+        }
+
+        // 显示主页面
+        function showMainPage() {
+            document.getElementById('login-page').style.display = 'none';
+            document.getElementById('main-page').style.display = 'block';
+            document.getElementById('current-user').textContent = `欢迎, ${currentUser.username}`;
+
+            // 生成导航菜单
+            generateNavMenu();
+
+            // 显示对应角色的 dashboard
+            if (currentUser.role === 'admin') {
+                showPage('admin-dashboard');
+            } else {
+                showPage('dealer-dashboard');
+            }
+        }
+
+        // 生成导航菜单
+        function generateNavMenu() {
+            const navMenu = document.getElementById('nav-menu');
+            navMenu.innerHTML = '';
+
+            if (currentUser.role === 'admin') {
+                const menuItems = [
+                    { name: '首页', page: 'admin-dashboard' },
+                    { name: '账号管理', page: 'account-management' },
+                    { name: '商品管理', page: 'product-management' },
+                    { name: '费用模板', page: 'fee-templates' },
+                    { name: '收款码管理', page: 'payment-codes' },
+                    { name: '订单管理', page: 'order-management' },
+                    { name: '对账报表', page: 'reconciliation' }
+                ];
+
+                menuItems.forEach(item => {
+                    const li = document.createElement('li');
+                    const a = document.createElement('a');
+                    a.href = '#';
+                    a.textContent = item.name;
+                    a.setAttribute('data-page', item.page);
+                    a.onclick = function() {
+                        showPage(item.page);
+                    };
+                    li.appendChild(a);
+                    navMenu.appendChild(li);
+                });
+            } else {
+                const menuItems = [
+                    { name: '首页', page: 'dealer-dashboard' },
+                    { name: '我要订货', page: 'place-order' },
+                    { name: '我的历史订单', page: 'order-history' },
+                    { name: '我的对账明细', page: 'dealer-reconciliation' }
+                ];
+
+                menuItems.forEach(item => {
+                    const li = document.createElement('li');
+                    const a = document.createElement('a');
+                    a.href = '#';
+                    a.textContent = item.name;
+                    a.setAttribute('data-page', item.page);
+                    a.onclick = function() {
+                        showPage(item.page);
+                    };
+                    li.appendChild(a);
+                    navMenu.appendChild(li);
+                });
+            }
+        }
+
+        // 显示页面
+        function showPage(pageId) {
+            // 严格检查权限
+            if (currentUser.role === 'dealer') {
+                const adminPages = ['account-management', 'product-management', 'fee-templates', 'payment-codes', 'order-management', 'reconciliation', 'admin-dashboard'];
+                if (adminPages.includes(pageId)) {
+                    alert('您没有权限访问该页面');
+                    showPage('dealer-dashboard');
+                    return;
+                }
+            }
+
+            // 隐藏所有页面
+            const pages = document.querySelectorAll('#admin-dashboard, #dealer-dashboard, #account-management, #product-management, #fee-templates, #payment-codes, #order-management, #reconciliation, #place-order, #order-history, #dealer-reconciliation, #payment-page');
+            pages.forEach(page => {
+                if (page) {
+                    page.style.display = 'none';
+                }
+            });
+
+            // 显示指定页面
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) {
+                targetPage.style.display = 'block';
+            }
+
+            // 更新导航菜单激活状态
+            const navLinks = document.querySelectorAll('#nav-menu a');
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                // 更准确地匹配页面ID
+                if (link.getAttribute('data-page') === pageId) {
+                    link.classList.add('active');
+                }
+            });
+
+            // 加载页面数据
+            switch (pageId) {
+                case 'account-management':
+                    if (currentUser.role === 'admin') {
+                        loadAccounts();
+                    }
+                    break;
+                case 'product-management':
+                    if (currentUser.role === 'admin') {
+                        loadProducts();
+                    }
+                    break;
+                case 'fee-templates':
+                    if (currentUser.role === 'admin') {
+                        loadFeeTemplates();
+                    }
+                    break;
+                case 'payment-codes':
+                    if (currentUser.role === 'admin') {
+                        loadPaymentCodes();
+                    }
+                    break;
+                case 'order-management':
+                    if (currentUser.role === 'admin') {
+                        loadOrders();
+                    }
+                    break;
+                case 'reconciliation':
+                    if (currentUser.role === 'admin') {
+                        loadReconciliation();
+                    }
+                    break;
+                case 'place-order':
+                    if (currentUser.role === 'dealer') {
+                        loadProductsForOrder();
+                    }
+                    break;
+                case 'order-history':
+                    if (currentUser.role === 'dealer') {
+                        loadDealerOrders();
+                    }
+                    break;
+                case 'dealer-reconciliation':
+                    if (currentUser.role === 'dealer') {
+                        loadDealerReconciliation();
+                    }
+                    break;
+            }
+        }
+
+        // 加载账号列表
+        function loadAccounts() {
+            const accountList = document.getElementById('account-list');
+            accountList.innerHTML = '';
+
+            systemData.users.forEach(user => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${user.username}</td>
+                    <td>${user.role === 'admin' ? '厂家管理员' : '经销商'}</td>
+                    <td>${user.status === 'active' ? '<span class="badge badge-success">正常</span>' : '<span class="badge badge-danger">禁用</span>'}</td>
+                    <td>
+                        ${user.role !== 'admin' ? `
+                            <button class="btn btn-warning" onclick="toggleAccountStatus(${user.id})">${user.status === 'active' ? '禁用' : '启用'}</button>
+                            <button class="btn btn-primary" onclick="editAccount(${user.id})">编辑</button>
+                            <button class="btn btn-danger" onclick="deleteAccount(${user.id})">删除</button>
+                        ` : ''}
+                    </td>
+                `;
+                accountList.appendChild(tr);
+            });
+        }
+
+        // 切换账号状态
+        function toggleAccountStatus(userId) {
+            const user = systemData.users.find(u => u.id === userId);
+            if (user && user.role !== 'admin') {
+                user.status = user.status === 'active' ? 'inactive' : 'active';
+                saveData();
+                loadAccounts();
+            }
+        }
+
+        // 编辑账号
+        function editAccount(userId) {
+            const user = systemData.users.find(u => u.id === userId);
+            if (user && user.role !== 'admin') {
+                document.getElementById('account-username').value = user.username;
+                document.getElementById('account-password').value = user.password;
+                document.getElementById('account-role').value = user.role;
+                // 存储当前编辑的用户ID
+                document.getElementById('add-account-form').dataset.userId = userId;
+                document.getElementById('add-account-modal').style.display = 'block';
+            }
+        }
+
+        // 删除账号
+        function deleteAccount(userId) {
+            const user = systemData.users.find(u => u.id === userId);
+            if (user && user.role !== 'admin') {
+                if (confirm('确定要删除这个账号吗？')) {
+                    systemData.users = systemData.users.filter(u => u.id !== userId);
+                    saveData();
+                    loadAccounts();
+                }
+            }
+        }
+
+        // 打开添加账号模态框
+        function openAddAccountModal() {
+            document.getElementById('add-account-modal').style.display = 'block';
+            document.getElementById('add-account-form').reset();
+        }
+
+        // 添加或编辑账号
+        function addAccount() {
+            const username = document.getElementById('account-username').value;
+            const password = document.getElementById('account-password').value;
+            const role = document.getElementById('account-role').value;
+            const form = document.getElementById('add-account-form');
+            const userId = form.dataset.userId;
+
+            // 检查用户名是否已存在（编辑时排除当前用户）
+            const existingUser = systemData.users.find(u => u.username === username && u.id != userId);
+            if (existingUser) {
+                alert('用户名已存在');
+                return;
+            }
+
+            if (userId) {
+                // 编辑现有账号
+                const user = systemData.users.find(u => u.id == userId);
+                if (user && user.role !== 'admin') {
+                    user.username = username;
+                    user.password = password;
+                    user.role = role;
+                }
+            } else {
+                // 新增账号
+                const newUser = {
+                    id: systemData.users.length + 1,
+                    username,
+                    password,
+                    role,
+                    status: 'active'
+                };
+                systemData.users.push(newUser);
+            }
+
+            saveData();
+            loadAccounts();
+            document.getElementById('add-account-modal').style.display = 'none';
+            // 清除编辑状态
+            delete form.dataset.userId;
+            // 重置表单
+            form.reset();
+        }
+
+        // 加载商品列表
+        function loadProducts() {
+            const productList = document.getElementById('product-list');
+            productList.innerHTML = '';
+
+            systemData.products.forEach(product => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${product.name}</td>
+                    <td>${product.spec}</td>
+                    <td>¥${product.price.toFixed(2)}</td>
+                    <td>${product.image ? `<img src="${product.image}" width="50" height="50">` : '无'}</td>
+                    <td>
+                        <button class="btn btn-warning" onclick="editProduct(${product.id})">编辑</button>
+                        <button class="btn btn-danger" onclick="deleteProduct(${product.id})">删除</button>
+                    </td>
+                `;
+                productList.appendChild(tr);
+            });
+        }
+
+        // 打开添加商品模态框
+        function openAddProductModal() {
+            document.getElementById('add-product-modal').style.display = 'block';
+            document.getElementById('add-product-form').reset();
+            // 清除编辑状态
+            delete document.getElementById('add-product-form').dataset.productId;
+        }
+
+        // 添加或编辑商品
+        function addProduct() {
+            const name = document.getElementById('product-name').value;
+            const spec = document.getElementById('product-spec').value;
+            const price = parseFloat(document.getElementById('product-price').value);
+            const imageInput = document.getElementById('product-image');
+            const form = document.getElementById('add-product-form');
+            const productId = form.dataset.productId;
+
+            // 处理图片上传
+            const handleImageUpload = (callback) => {
+                if (imageInput.files && imageInput.files[0]) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        callback(e.target.result);
+                    };
+                    reader.readAsDataURL(imageInput.files[0]);
+                } else {
+                    callback(null);
+                }
+            };
+
+            handleImageUpload((imageData) => {
+                if (productId) {
+                    // 编辑现有商品
+                    const product = systemData.products.find(p => p.id == productId);
+                    if (product) {
+                        product.name = name;
+                        product.spec = spec;
+                        product.price = price;
+                        if (imageData) {
+                            product.image = imageData;
+                        }
+                    }
+                } else {
+                    // 新增商品
+                    const newProduct = {
+                        id: systemData.products.length + 1,
+                        name,
+                        spec,
+                        price,
+                        image: imageData
+                    };
+                    systemData.products.push(newProduct);
+                }
+
+                saveData();
+                loadProducts();
+                document.getElementById('add-product-modal').style.display = 'none';
+                // 清除编辑状态
+                delete form.dataset.productId;
+            });
+        }
+
+        // 编辑商品
+        function editProduct(productId) {
+            const product = systemData.products.find(p => p.id === productId);
+            if (product) {
+                document.getElementById('product-name').value = product.name;
+                document.getElementById('product-spec').value = product.spec;
+                document.getElementById('product-price').value = product.price;
+                // 存储当前编辑的商品ID
+                document.getElementById('add-product-form').dataset.productId = productId;
+                document.getElementById('add-product-modal').style.display = 'block';
+            }
+        }
+
+        // 删除商品
+        function deleteProduct(productId) {
+            if (confirm('确定要删除这个商品吗？')) {
+                systemData.products = systemData.products.filter(p => p.id !== productId);
+                saveData();
+                loadProducts();
+            }
+        }
+
+        // 加载费用模板
+        function loadFeeTemplates() {
+            // 加载快递费模板
+            const shippingFeeList = document.getElementById('shipping-fee-list');
+            shippingFeeList.innerHTML = '';
+
+            systemData.shippingFees.forEach(fee => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${fee.region}</td>
+                    <td>${fee.rules}</td>
+                    <td>${fee.free || '无'}</td>
+                    <td>
+                        <button class="btn btn-warning" onclick="editShippingFee(${fee.id})">编辑</button>
+                        <button class="btn btn-danger" onclick="deleteShippingFee(${fee.id})">删除</button>
+                    </td>
+                `;
+                shippingFeeList.appendChild(tr);
+            });
+
+            // 加载刺绣费模板
+            const embroideryFeeList = document.getElementById('embroidery-fee-list');
+            embroideryFeeList.innerHTML = '';
+
+            systemData.embroideryFees.forEach(fee => {
+                let modeText = '';
+                switch (fee.mode) {
+                    case 'fixed':
+                        modeText = '固定版费+单件刺绣费';
+                        break;
+                    case 'per-piece':
+                        modeText = '纯单件按件收费';
+                        break;
+                    case 'per-position':
+                        modeText = '按刺绣位置分别定价';
+                        break;
+                }
+
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${fee.name}</td>
+                    <td>${modeText}</td>
+                    <td>${fee.rules}</td>
+                    <td>
+                        <button class="btn btn-warning" onclick="editEmbroideryFee(${fee.id})">编辑</button>
+                        <button class="btn btn-danger" onclick="deleteEmbroideryFee(${fee.id})">删除</button>
+                    </td>
+                `;
+                embroideryFeeList.appendChild(tr);
+            });
+        }
+
+        // 打开添加快递费模板模态框
+        function openAddShippingFeeModal() {
+            document.getElementById('add-shipping-fee-modal').style.display = 'block';
+            document.getElementById('add-shipping-fee-form').reset();
+            // 清除编辑状态
+            delete document.getElementById('add-shipping-fee-form').dataset.feeId;
+        }
+
+        // 添加或编辑快递费模板
+        function addShippingFee() {
+            const region = document.getElementById('shipping-region').value;
+            const rules = document.getElementById('shipping-rules').value;
+            const free = document.getElementById('shipping-free').value;
+            const form = document.getElementById('add-shipping-fee-form');
+            const feeId = form.dataset.feeId;
+
+            if (feeId) {
+                // 编辑现有模板
+                const fee = systemData.shippingFees.find(f => f.id == feeId);
+                if (fee) {
+                    fee.region = region;
+                    fee.rules = rules;
+                    fee.free = free;
+                }
+            } else {
+                // 新增模板
+                const newFee = {
+                    id: systemData.shippingFees.length + 1,
+                    region,
+                    rules,
+                    free
+                };
+                systemData.shippingFees.push(newFee);
+            }
+
+            saveData();
+            loadFeeTemplates();
+            document.getElementById('add-shipping-fee-modal').style.display = 'none';
+            // 清除编辑状态
+            delete form.dataset.feeId;
+            // 重置表单
+            form.reset();
+        }
+
+        // 打开添加刺绣费模板模态框
+        function openAddEmbroideryFeeModal() {
+            document.getElementById('add-embroidery-fee-modal').style.display = 'block';
+            document.getElementById('add-embroidery-fee-form').reset();
+            // 清除编辑状态
+            delete document.getElementById('add-embroidery-fee-form').dataset.feeId;
+        }
+
+        // 添加或编辑刺绣费模板
+        function addEmbroideryFee() {
+            const name = document.getElementById('embroidery-name').value;
+            const mode = document.getElementById('embroidery-mode').value;
+            const rules = document.getElementById('embroidery-rules').value;
+            const free = document.getElementById('embroidery-free').value;
+            const form = document.getElementById('add-embroidery-fee-form');
+            const feeId = form.dataset.feeId;
+
+            if (feeId) {
+                // 编辑现有模板
+                const fee = systemData.embroideryFees.find(f => f.id == feeId);
+                if (fee) {
+                    fee.name = name;
+                    fee.mode = mode;
+                    fee.rules = rules;
+                    fee.free = free;
+                }
+            } else {
+                // 新增模板
+                const newFee = {
+                    id: systemData.embroideryFees.length + 1,
+                    name,
+                    mode,
+                    rules,
+                    free
+                };
+                systemData.embroideryFees.push(newFee);
+            }
+
+            saveData();
+            loadFeeTemplates();
+            document.getElementById('add-embroidery-fee-modal').style.display = 'none';
+            // 清除编辑状态
+            delete form.dataset.feeId;
+            // 重置表单
+            form.reset();
+        }
+
+        // 编辑快递费模板
+        function editShippingFee(feeId) {
+            const fee = systemData.shippingFees.find(f => f.id === feeId);
+            if (fee) {
+                document.getElementById('shipping-region').value = fee.region;
+                document.getElementById('shipping-rules').value = fee.rules;
+                document.getElementById('shipping-free').value = fee.free;
+                // 存储当前编辑的模板ID
+                document.getElementById('add-shipping-fee-form').dataset.feeId = feeId;
+                document.getElementById('add-shipping-fee-modal').style.display = 'block';
+            }
+        }
+
+        // 删除快递费模板
+        function deleteShippingFee(feeId) {
+            if (confirm('确定要删除这个快递费模板吗？')) {
+                systemData.shippingFees = systemData.shippingFees.filter(f => f.id !== feeId);
+                saveData();
+                loadFeeTemplates();
+            }
+        }
+
+        // 编辑刺绣费模板
+        function editEmbroideryFee(feeId) {
+            const fee = systemData.embroideryFees.find(f => f.id === feeId);
+            if (fee) {
+                document.getElementById('embroidery-name').value = fee.name;
+                document.getElementById('embroidery-mode').value = fee.mode;
+                document.getElementById('embroidery-rules').value = fee.rules;
+                document.getElementById('embroidery-free').value = fee.free;
+                // 存储当前编辑的模板ID
+                document.getElementById('add-embroidery-fee-form').dataset.feeId = feeId;
+                document.getElementById('add-embroidery-fee-modal').style.display = 'block';
+            }
+        }
+
+        // 删除刺绣费模板
+        function deleteEmbroideryFee(feeId) {
+            if (confirm('确定要删除这个刺绣费模板吗？')) {
+                systemData.embroideryFees = systemData.embroideryFees.filter(f => f.id !== feeId);
+                saveData();
+                loadFeeTemplates();
+            }
+        }
+
+        // 加载收款码
+        function loadPaymentCodes() {
+            const paymentCodeList = document.getElementById('payment-code-list');
+            paymentCodeList.innerHTML = '';
+
+            systemData.paymentCodes.forEach(code => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${code.method}</td>
+                    <td>${code.account}</td>
+                    <td>${code.qr ? `<img src="${code.qr}" width="50" height="50">` : '无'}</td>
+                    <td>
+                        <button class="btn btn-warning" onclick="editPaymentCode(${code.id})">编辑</button>
+                        <button class="btn btn-danger" onclick="deletePaymentCode(${code.id})">删除</button>
+                    </td>
+                `;
+                paymentCodeList.appendChild(tr);
+            });
+        }
+
+        // 编辑收款码
+        function editPaymentCode(codeId) {
+            const code = systemData.paymentCodes.find(c => c.id === codeId);
+            if (code) {
+                document.getElementById('payment-method').value = code.method;
+                document.getElementById('payment-account').value = code.account;
+                // 存储当前编辑的收款码ID
+                document.getElementById('add-payment-code-form').dataset.codeId = codeId;
+                document.getElementById('add-payment-code-modal').style.display = 'block';
+            }
+        }
+
+        // 删除收款码
+        function deletePaymentCode(codeId) {
+            if (confirm('确定要删除这个收款码吗？')) {
+                systemData.paymentCodes = systemData.paymentCodes.filter(c => c.id !== codeId);
+                saveData();
+                loadPaymentCodes();
+            }
+        }
+
+        // 打开添加收款码模态框
+        function openAddPaymentCodeModal() {
+            document.getElementById('add-payment-code-modal').style.display = 'block';
+            document.getElementById('add-payment-code-form').reset();
+            // 清除编辑状态
+            delete document.getElementById('add-payment-code-form').dataset.codeId;
+        }
+
+        // 添加或编辑收款码
+        function addPaymentCode() {
+            const method = document.getElementById('payment-method').value;
+            const account = document.getElementById('payment-account').value;
+            const qrInput = document.getElementById('payment-qr');
+            const form = document.getElementById('add-payment-code-form');
+            const codeId = form.dataset.codeId;
+
+            // 处理图片上传
+            const handleImageUpload = (callback) => {
+                if (qrInput.files && qrInput.files[0]) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        callback(e.target.result);
+                    };
+                    reader.readAsDataURL(qrInput.files[0]);
+                } else {
+                    callback(null);
+                }
+            };
+
+            handleImageUpload((qrData) => {
+                if (codeId) {
+                    // 编辑现有收款码
+                    const code = systemData.paymentCodes.find(c => c.id == codeId);
+                    if (code) {
+                        code.method = method;
+                        code.account = account;
+                        if (qrData) {
+                            code.qr = qrData;
+                        }
+                    }
+                } else {
+                    // 新增收款码
+                    const newCode = {
+                        id: systemData.paymentCodes.length + 1,
+                        method,
+                        account,
+                        qr: qrData
+                    };
+                    systemData.paymentCodes.push(newCode);
+                }
+
+                saveData();
+                loadPaymentCodes();
+                document.getElementById('add-payment-code-modal').style.display = 'none';
+                // 清除编辑状态
+                delete form.dataset.codeId;
+                // 重置表单
+                form.reset();
+            });
+        }
+
+        // 加载订单列表
+        function loadOrders() {
+            const orderList = document.getElementById('order-list');
+            orderList.innerHTML = '';
+
+            // 生成经销商选项
+            const dealerSelect = document.getElementById('order-filter-dealer');
+            dealerSelect.innerHTML = '<option value="">全部</option>';
+            const dealers = systemData.users.filter(u => u.role === 'dealer');
+            dealers.forEach(dealer => {
+                const option = document.createElement('option');
+                option.value = dealer.username;
+                option.textContent = dealer.username;
+                dealerSelect.appendChild(option);
+            });
+
+            systemData.orders.forEach(order => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${order.orderId}</td>
+                    <td>${order.dealer}</td>
+                    <td>${order.createTime}</td>
+                    <td>¥${order.totalAmount.toFixed(2)}</td>
+                    <td><span class="badge ${getStatusBadgeClass(order.status)}">${order.status}</span></td>
+                    <td><span class="badge ${getPaymentBadgeClass(order.paymentStatus)}">${order.paymentStatus}</span></td>
+                    <td>
+                        <button class="btn btn-info" onclick="viewOrderDetail(${order.id})">查看</button>
+                        <button class="btn btn-warning" onclick="updateOrderStatus(${order.id})">更新状态</button>
+                        <button class="btn btn-secondary" onclick="updatePaymentStatus(${order.id})">付款状态</button>
+                    </td>
+                `;
+                orderList.appendChild(tr);
+            });
+        }
+
+        // 获取状态标签类
+        function getStatusBadgeClass(status) {
+            switch (status) {
+                case '待付款':
+                    return 'badge-warning';
+                case '待审核':
+                    return 'badge-info';
+                case '待发货':
+                    return 'badge-info';
+                case '已发货':
+                    return 'badge-info';
+                case '已完成':
+                    return 'badge-success';
+                default:
+                    return 'badge-secondary';
+            }
+        }
+
+        // 获取付款状态标签类
+        function getPaymentBadgeClass(status) {
+            return status === '已到账' ? 'badge-success' : 'badge-danger';
+        }
+
+        // 查看订单详情
+        function viewOrderDetail(orderId) {
+            const order = systemData.orders.find(o => o.id === orderId);
+            if (order) {
+                const modal = document.getElementById('order-detail-modal');
+                const content = document.getElementById('order-detail-content');
+                
+                let productDetails = '';
+                order.products.forEach(product => {
+                    productDetails += `
+                        <div class="row">
+                            <span>${product.name} ${product.spec}</span>
+                            <span>数量: ${product.quantity}</span>
+                            <span>单价: ¥${product.price.toFixed(2)}</span>
+                            <span>小计: ¥${(product.price * product.quantity).toFixed(2)}</span>
+                        </div>
+                    `;
+                });
+
+                content.innerHTML = `
+                    <div class="row">
+                        <span><strong>订单号:</strong></span>
+                        <span>${order.orderId}</span>
+                    </div>
+                    <div class="row">
+                        <span><strong>经销商:</strong></span>
+                        <span>${order.dealer}</span>
+                    </div>
+                    <div class="row">
+                        <span><strong>下单时间:</strong></span>
+                        <span>${order.createTime}</span>
+                    </div>
+                    <div class="row">
+                        <span><strong>付款时间:</strong></span>
+                        <span>${order.paymentTime || '未付款'}</span>
+                    </div>
+                    <div class="row">
+                        <span><strong>订单状态:</strong></span>
+                        <span><span class="badge ${getStatusBadgeClass(order.status)}">${order.status}</span></span>
+                    </div>
+                    <div class="row">
+                        <span><strong>付款状态:</strong></span>
+                        <span><span class="badge ${getPaymentBadgeClass(order.paymentStatus)}">${order.paymentStatus}</span></span>
+                    </div>
+                    <div class="row">
+                        <span><strong>收货地区:</strong></span>
+                        <span>${order.region}</span>
+                    </div>
+                    ${order.remark ? `<div class="row">
+                        <span><strong>定制需求备注:</strong></span>
+                        <span>${order.remark}</span>
+                    </div>` : ''}
+                    ${order.logo ? `<div class="row">
+                        <span><strong>Logo文件:</strong></span>
+                        <span><a href="${order.logo}" target="_blank">查看Logo</a></span>
+                    </div>` : ''}
+                    <div class="row">
+                        <span><strong>商品详情:</strong></span>
+                    </div>
+                    ${productDetails}
+                    <div class="row">
+                        <span><strong>基础货款:</strong></span>
+                        <span>¥${order.baseAmount.toFixed(2)}</span>
+                    </div>
+                    <div class="row">
+                        <span><strong>快递费:</strong></span>
+                        <span>¥${order.shippingAmount.toFixed(2)}</span>
+                    </div>
+                    <div class="row">
+                        <span><strong>刺绣费:</strong></span>
+                        <span>¥${order.embroideryAmount.toFixed(2)}</span>
+                    </div>
+                    <div class="row total">
+                        <span><strong>总金额:</strong></span>
+                        <span>¥${order.totalAmount.toFixed(2)}</span>
+                    </div>
+                    ${order.paymentProof ? `<div class="row">
+                        <span><strong>付款凭证:</strong></span>
+                        <span><img src="${order.paymentProof}" width="200"></span>
+                    </div>` : ''}
+                `;
+                
+                modal.style.display = 'block';
+            }
+        }
+
+        // 更新订单状态
+        function updateOrderStatus(orderId) {
+            const order = systemData.orders.find(o => o.id === orderId);
+            if (order) {
+                const statuses = ['待付款', '待审核', '待发货', '已发货', '已完成'];
+                const currentIndex = statuses.indexOf(order.status);
+                const nextIndex = (currentIndex + 1) % statuses.length;
+                order.status = statuses[nextIndex];
+                saveData();
+                loadOrders();
+            }
+        }
+
+        // 更新付款状态
+        function updatePaymentStatus(orderId) {
+            const order = systemData.orders.find(o => o.id === orderId);
+            if (order) {
+                order.paymentStatus = order.paymentStatus === '已到账' ? '未到账' : '已到账';
+                saveData();
+                loadOrders();
+            }
+        }
+
+        // 筛选订单
+        function filterOrders() {
+            const dealer = document.getElementById('order-filter-dealer').value;
+            const status = document.getElementById('order-filter-status').value;
+            const paymentStatus = document.getElementById('order-filter-payment').value;
+
+            const filteredOrders = systemData.orders.filter(order => {
+                return (!dealer || order.dealer === dealer) &&
+                       (!status || order.status === status) &&
+                       (!paymentStatus || order.paymentStatus === paymentStatus);
+            });
+
+            const orderList = document.getElementById('order-list');
+            orderList.innerHTML = '';
+
+            filteredOrders.forEach(order => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${order.orderId}</td>
+                    <td>${order.dealer}</td>
+                    <td>${order.createTime}</td>
+                    <td>¥${order.totalAmount.toFixed(2)}</td>
+                    <td><span class="badge ${getStatusBadgeClass(order.status)}">${order.status}</span></td>
+                    <td><span class="badge ${getPaymentBadgeClass(order.paymentStatus)}">${order.paymentStatus}</span></td>
+                    <td>
+                        <button class="btn btn-info" onclick="viewOrderDetail(${order.id})">查看</button>
+                        <button class="btn btn-warning" onclick="updateOrderStatus(${order.id})">更新状态</button>
+                        <button class="btn btn-secondary" onclick="updatePaymentStatus(${order.id})">付款状态</button>
+                    </td>
+                `;
+                orderList.appendChild(tr);
+            });
+        }
+
+        // 加载对账报表
+        function loadReconciliation() {
+            // 生成经销商选项
+            const dealerSelect = document.getElementById('reconciliation-filter-dealer');
+            dealerSelect.innerHTML = '<option value="">全部</option>';
+            const dealers = systemData.users.filter(u => u.role === 'dealer');
+            dealers.forEach(dealer => {
+                const option = document.createElement('option');
+                option.value = dealer.username;
+                option.textContent = dealer.username;
+                dealerSelect.appendChild(option);
+            });
+
+            // 显示默认对账结果
+            filterReconciliation();
+        }
+
+        // 筛选对账报表
+        function filterReconciliation() {
+            const startDate = document.getElementById('reconciliation-filter-start').value;
+            const endDate = document.getElementById('reconciliation-filter-end').value;
+            const dealer = document.getElementById('reconciliation-filter-dealer').value;
+            const paymentStatus = document.getElementById('reconciliation-filter-payment').value;
+
+            const filteredOrders = systemData.orders.filter(order => {
+                const orderDate = new Date(order.createTime);
+                const start = startDate ? new Date(startDate) : null;
+                const end = endDate ? new Date(endDate) : null;
+                
+                return (!dealer || order.dealer === dealer) &&
+                       (!paymentStatus || order.paymentStatus === paymentStatus) &&
+                       (!start || orderDate >= start) &&
+                       (!end || orderDate <= end);
+            });
+
+            const resultDiv = document.getElementById('reconciliation-result');
+            
+            let html = `
+                <h3>对账结果</h3>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>订单号</th>
+                            <th>经销商</th>
+                            <th>下单时间</th>
+                            <th>总金额</th>
+                            <th>付款状态</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+
+            let totalAmount = 0;
+            let paidAmount = 0;
+            let unpaidAmount = 0;
+
+            filteredOrders.forEach(order => {
+                totalAmount += order.totalAmount;
+                if (order.paymentStatus === '已到账') {
+                    paidAmount += order.totalAmount;
+                } else {
+                    unpaidAmount += order.totalAmount;
+                }
+
+                html += `
+                    <tr>
+                        <td>${order.orderId}</td>
+                        <td>${order.dealer}</td>
+                        <td>${order.createTime}</td>
+                        <td>¥${order.totalAmount.toFixed(2)}</td>
+                        <td><span class="badge ${getPaymentBadgeClass(order.paymentStatus)}">${order.paymentStatus}</span></td>
+                    </tr>
+                `;
+            });
+
+            html += `
+                    </tbody>
+                </table>
+                <div class="order-summary">
+                    <h3>汇总</h3>
+                    <div class="row">
+                        <span>总订单数:</span>
+                        <span>${filteredOrders.length}</span>
+                    </div>
+                    <div class="row">
+                        <span>总金额:</span>
+                        <span>¥${totalAmount.toFixed(2)}</span>
+                    </div>
+                    <div class="row">
+                        <span>已付款金额:</span>
+                        <span>¥${paidAmount.toFixed(2)}</span>
+                    </div>
+                    <div class="row">
+                        <span>未付款金额:</span>
+                        <span>¥${unpaidAmount.toFixed(2)}</span>
+                    </div>
+                </div>
+            `;
+
+            resultDiv.innerHTML = html;
+        }
+
+        // 导出Excel
+        function exportExcel() {
+            const startDate = document.getElementById('reconciliation-filter-start').value;
+            const endDate = document.getElementById('reconciliation-filter-end').value;
+            const dealer = document.getElementById('reconciliation-filter-dealer').value;
+            const paymentStatus = document.getElementById('reconciliation-filter-payment').value;
+
+            const filteredOrders = systemData.orders.filter(order => {
+                const orderDate = new Date(order.createTime);
+                const start = startDate ? new Date(startDate) : null;
+                const end = endDate ? new Date(endDate) : null;
+                
+                return (!dealer || order.dealer === dealer) &&
+                       (!paymentStatus || order.paymentStatus === paymentStatus) &&
+                       (!start || orderDate >= start) &&
+                       (!end || orderDate <= end);
+            });
+
+            // 按经销商分组
+            const ordersByDealer = {};
+            filteredOrders.forEach(order => {
+                if (!ordersByDealer[order.dealer]) {
+                    ordersByDealer[order.dealer] = [];
+                }
+                ordersByDealer[order.dealer].push(order);
+            });
+
+            // 添加BOM以确保Excel正确识别UTF-8编码
+            let csvContent = "\ufeff订单号,经销商,下单时间,总金额,订单状态,付款状态,基础货款,快递费,刺绣费\n";
+
+            // 统计总数据
+            let totalOrders = 0;
+            let totalAmount = 0;
+            let totalBaseAmount = 0;
+            let totalShippingAmount = 0;
+            let totalEmbroideryAmount = 0;
+            let totalPaidAmount = 0;
+            let totalUnpaidAmount = 0;
+
+            // 按经销商导出数据
+            for (const dealerName in ordersByDealer) {
+                const dealerOrders = ordersByDealer[dealerName];
+                
+                // 经销商汇总数据
+                let dealerOrdersCount = 0;
+                let dealerAmount = 0;
+                let dealerBaseAmount = 0;
+                let dealerShippingAmount = 0;
+                let dealerEmbroideryAmount = 0;
+                let dealerPaidAmount = 0;
+                let dealerUnpaidAmount = 0;
+
+                // 导出经销商订单
+                dealerOrders.forEach(order => {
+                    csvContent += `${order.orderId},${order.dealer},${order.createTime},${order.totalAmount},${order.status},${order.paymentStatus},${order.baseAmount},${order.shippingAmount},${order.embroideryAmount}\n`;
+                    
+                    // 统计经销商数据
+                    dealerOrdersCount++;
+                    dealerAmount += order.totalAmount;
+                    dealerBaseAmount += order.baseAmount;
+                    dealerShippingAmount += order.shippingAmount;
+                    dealerEmbroideryAmount += order.embroideryAmount;
+                    if (order.paymentStatus === '已到账') {
+                        dealerPaidAmount += order.totalAmount;
+                    } else {
+                        dealerUnpaidAmount += order.totalAmount;
+                    }
+                });
+
+                // 导出经销商汇总
+                csvContent += `,${dealerName}汇总,,,${dealerOrdersCount},,${dealerBaseAmount},${dealerShippingAmount},${dealerEmbroideryAmount}\n`;
+                csvContent += `,${dealerName}收款汇总,,,已付款:${dealerPaidAmount},未付款:${dealerUnpaidAmount},,,\n\n`;
+
+                // 累计总数据
+                totalOrders += dealerOrdersCount;
+                totalAmount += dealerAmount;
+                totalBaseAmount += dealerBaseAmount;
+                totalShippingAmount += dealerShippingAmount;
+                totalEmbroideryAmount += dealerEmbroideryAmount;
+                totalPaidAmount += dealerPaidAmount;
+                totalUnpaidAmount += dealerUnpaidAmount;
+            }
+
+            // 导出整体汇总
+            csvContent += `,整体汇总,,,${totalOrders},,${totalBaseAmount},${totalShippingAmount},${totalEmbroideryAmount}\n`;
+            csvContent += `,整体收款汇总,,,已付款:${totalPaidAmount},未付款:${totalUnpaidAmount},,,\n`;
+
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            link.setAttribute('href', url);
+            link.setAttribute('download', `对账报表_${new Date().toISOString().slice(0, 10)}.csv`);
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // 加载商品用于订货
+        function loadProductsForOrder() {
+            const productGrid = document.getElementById('product-grid');
+            productGrid.innerHTML = '';
+
+            systemData.products.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.innerHTML = `
+                    <h3>${product.name} ${product.spec}</h3>
+                    <p class="price">¥${product.price.toFixed(2)}</p>
+                    <div class="quantity">
+                        <button onclick="decreaseQuantity(${product.id})">-</button>
+                        <input type="number" id="quantity-${product.id}" value="0" min="0" onchange="updateQuantity(${product.id})">
+                        <button onclick="increaseQuantity(${product.id})">+</button>
+                    </div>
+                `;
+                productGrid.appendChild(productCard);
+            });
+
+            // 动态生成刺绣费模板选项
+            const embroideryTemplateSelect = document.getElementById('embroidery-template');
+            embroideryTemplateSelect.innerHTML = '<option value="">无刺绣</option>';
+            systemData.embroideryFees.forEach(fee => {
+                const option = document.createElement('option');
+                option.value = fee.id;
+                option.textContent = fee.name;
+                embroideryTemplateSelect.appendChild(option);
+            });
+
+            // 初始化订单汇总
+            updateOrderSummary();
+        }
+
+        // 减少数量
+        function decreaseQuantity(productId) {
+            const input = document.getElementById(`quantity-${productId}`);
+            let value = parseInt(input.value);
+            if (value > 0) {
+                input.value = value - 1;
+                updateOrderSummary();
+            }
+        }
+
+        // 增加数量
+        function increaseQuantity(productId) {
+            const input = document.getElementById(`quantity-${productId}`);
+            let value = parseInt(input.value);
+            input.value = value + 1;
+            updateOrderSummary();
+        }
+
+        // 更新数量
+        function updateQuantity(productId) {
+            const input = document.getElementById(`quantity-${productId}`);
+            let value = parseInt(input.value);
+            if (isNaN(value) || value < 0) {
+                input.value = 0;
+            }
+            updateOrderSummary();
+        }
+
+        // 更新订单汇总
+        function updateOrderSummary() {
+            let baseAmount = 0;
+            let totalQuantity = 0;
+            let selectedProducts = [];
+
+            systemData.products.forEach(product => {
+                const quantity = parseInt(document.getElementById(`quantity-${product.id}`).value) || 0;
+                if (quantity > 0) {
+                    baseAmount += product.price * quantity;
+                    totalQuantity += quantity;
+                    selectedProducts.push({
+                        id: product.id,
+                        name: product.name,
+                        spec: product.spec,
+                        price: product.price,
+                        quantity: quantity
+                    });
+                }
+            });
+
+            // 计算快递费
+            const shippingAmount = calculateShippingFee(totalQuantity, baseAmount);
+            // 计算刺绣费
+            const embroideryAmount = calculateEmbroideryFee(totalQuantity);
+            // 计算总金额
+            const totalAmount = baseAmount + shippingAmount + embroideryAmount;
+
+            // 更新显示
+            document.getElementById('base-amount').textContent = `¥${baseAmount.toFixed(2)}`;
+            document.getElementById('shipping-amount').textContent = `¥${shippingAmount.toFixed(2)}`;
+            document.getElementById('embroidery-amount').textContent = `¥${embroideryAmount.toFixed(2)}`;
+            document.getElementById('total-amount').textContent = `¥${totalAmount.toFixed(2)}`;
+
+            // 更新当前订单
+            currentOrder = {
+                products: selectedProducts,
+                baseAmount: baseAmount,
+                shippingAmount: shippingAmount,
+                embroideryAmount: embroideryAmount,
+                totalAmount: totalAmount
+            };
+        }
+
+        // 计算快递费
+        function calculateShippingFee(quantity, amount) {
+            const region = document.getElementById('order-region').value;
+            if (!region) {
+                return 0;
+            }
+
+            // 找到对应地区的快递费模板
+            const shippingFee = systemData.shippingFees.find(fee => fee.region === region);
+            if (!shippingFee) {
+                return 15; // 默认运费
+            }
+
+            // 检查是否满足包邮规则
+            const freeRule = shippingFee.free;
+            if (freeRule) {
+                if (freeRule.includes('满')) {
+                    const freeParts = freeRule.split('满')[1].split('包邮')[0].trim();
+                    if (freeParts.includes('件')) {
+                        const freeQuantity = parseInt(freeParts.split('件')[0]);
+                        if (quantity >= freeQuantity) {
+                            return 0;
+                        }
+                    } else if (freeParts.includes('元')) {
+                        const freeAmount = parseFloat(freeParts.split('元')[0]);
+                        if (amount >= freeAmount) {
+                            return 0;
+                        }
+                    }
+                }
+            }
+
+            // 计算阶梯价格
+            const rules = shippingFee.rules.split(',');
+            for (const rule of rules) {
+                const parts = rule.trim().split(':');
+                if (parts.length === 2) {
+                    const range = parts[0].trim();
+                    const price = parseFloat(parts[1].replace('元', ''));
+
+                    if (range.includes('以上')) {
+                        const minQuantity = parseInt(range.split('以上')[0]);
+                        if (quantity >= minQuantity) {
+                            return price;
+                        }
+                    } else if (range.includes('-')) {
+                        const [min, max] = range.split('-').map(num => parseInt(num.replace('件', '')));
+                        if (quantity >= min && quantity <= max) {
+                            return price;
+                        }
+                    }
+                }
+            }
+
+            return 10; // 默认运费
+        }
+
+        // 计算刺绣费
+        function calculateEmbroideryFee(quantity) {
+            const templateId = document.getElementById('embroidery-template').value;
+            if (!templateId) {
+                return 0;
+            }
+
+            // 找到对应的刺绣费模板
+            const embroideryFee = systemData.embroideryFees.find(fee => fee.id == templateId);
+            if (!embroideryFee) {
+                return 0;
+            }
+
+            // 检查是否满足免版费规则
+            const freeRule = embroideryFee.free;
+            let shouldFreeSetup = false;
+            if (freeRule && freeRule.includes('满')) {
+                const freeParts = freeRule.split('满')[1].split('免版费')[0].trim();
+                if (freeParts.includes('件')) {
+                    const freeQuantity = parseInt(freeParts.split('件')[0]);
+                    if (quantity >= freeQuantity) {
+                        shouldFreeSetup = true;
+                    }
+                }
+            }
+
+            // 根据不同模式计算刺绣费
+            let embroideryAmount = 0;
+            const rules = embroideryFee.rules;
+
+            switch (embroideryFee.mode) {
+                case 'fixed':
+                    // 固定版费+单件刺绣费
+                    const fixedParts = rules.split(',');
+                    let setupFee = 0;
+                    let perPieceFee = 0;
+                    fixedParts.forEach(part => {
+                        const trimmedPart = part.trim();
+                        if (trimmedPart.includes('版费')) {
+                            setupFee = parseFloat(trimmedPart.split(':')[1].replace('元', ''));
+                        } else if (trimmedPart.includes('单件')) {
+                            perPieceFee = parseFloat(trimmedPart.split(':')[1].replace('元', ''));
+                        }
+                    });
+                    embroideryAmount = (shouldFreeSetup ? 0 : setupFee) + (perPieceFee * quantity);
+                    break;
+                
+                case 'per-piece':
+                    // 纯单件按件收费
+                    if (rules.includes('单件:')) {
+                        const perPieceFee = parseFloat(rules.split(':')[1].replace('元', ''));
+                        embroideryAmount = perPieceFee * quantity;
+                    }
+                    break;
+                
+                case 'per-position':
+                    // 按刺绣位置分别定价
+                    const positionParts = rules.split(',');
+                    let totalPerPosition = 0;
+                    positionParts.forEach(part => {
+                        const trimmedPart = part.trim();
+                        if (trimmedPart.includes(':')) {
+                            const fee = parseFloat(trimmedPart.split(':')[1].replace('元', ''));
+                            totalPerPosition += fee;
+                        }
+                    });
+                    embroideryAmount = totalPerPosition * quantity;
+                    break;
+            }
+
+            return embroideryAmount;
+        }
+
+        // 进入付款页面
+        function proceedToPayment() {
+            if (!currentOrder || currentOrder.products.length === 0) {
+                alert('请选择商品');
+                return;
+            }
+
+            document.getElementById('payment-amount').textContent = `¥${currentOrder.totalAmount.toFixed(2)}`;
+
+            // 显示收款信息
+            const paymentInfo = document.getElementById('payment-info');
+            paymentInfo.innerHTML = '';
+
+            systemData.paymentCodes.forEach(code => {
+                const paymentItem = document.createElement('div');
+                paymentItem.className = 'row';
+                paymentItem.innerHTML = `
+                    <div style="flex: 1;">
+                        <h4>${code.method}</h4>
+                        <p>账号: ${code.account}</p>
+                    </div>
+                    ${code.qr ? `<div><img src="${code.qr}" width="100" height="100"></div>` : ''}
+                `;
+                paymentInfo.appendChild(paymentItem);
+            });
+
+            showPage('payment-page');
+        }
+
+        // 提交订单
+        function submitOrder() {
+            const paymentTime = document.getElementById('payment-time').value;
+            const paymentProof = document.getElementById('payment-proof').files[0];
+            const remark = document.getElementById('order-remark').value;
+            const logoFile = document.getElementById('logo-upload').files[0];
+            const region = document.getElementById('order-region').value;
+
+            if (!paymentTime || !paymentProof) {
+                alert('请填写付款时间并上传付款凭证');
+                return;
+            }
+
+            if (!region) {
+                alert('请选择收货省份');
+                return;
+            }
+
+            // 读取付款凭证图片
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const paymentProofData = e.target.result;
+                
+                // 读取logo文件（如果有）
+                if (logoFile) {
+                    const logoReader = new FileReader();
+                    logoReader.onload = function(logoEvent) {
+                        const logoData = logoEvent.target.result;
+                        createOrder(paymentTime, paymentProofData, remark, logoData, region);
+                    };
+                    logoReader.readAsDataURL(logoFile);
+                } else {
+                    createOrder(paymentTime, paymentProofData, remark, null, region);
+                }
+            };
+            reader.readAsDataURL(paymentProof);
+        }
+
+        // 创建订单
+        function createOrder(paymentTime, paymentProof, remark, logoData, region) {
+            const newOrder = {
+                id: systemData.orders.length + 1,
+                orderId: 'ORD' + Date.now(),
+                dealer: currentUser.username,
+                createTime: new Date().toISOString(),
+                paymentTime: paymentTime,
+                products: currentOrder.products,
+                baseAmount: currentOrder.baseAmount,
+                shippingAmount: currentOrder.shippingAmount,
+                embroideryAmount: currentOrder.embroideryAmount,
+                totalAmount: currentOrder.totalAmount,
+                status: '待审核',
+                paymentStatus: '未到账',
+                region: region,
+                paymentProof: paymentProof,
+                remark: remark,
+                logo: logoData
+            };
+
+            systemData.orders.push(newOrder);
+            saveData();
+
+            alert('订单提交成功');
+            showPage('dealer-dashboard');
+        }
+
+        // 加载经销商订单
+        function loadDealerOrders() {
+            const orderList = document.getElementById('dealer-order-list');
+            orderList.innerHTML = '';
+
+            const dealerOrders = systemData.orders.filter(order => order.dealer === currentUser.username);
+
+            dealerOrders.forEach(order => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${order.orderId}</td>
+                    <td>${order.createTime}</td>
+                    <td>¥${order.totalAmount.toFixed(2)}</td>
+                    <td><span class="badge ${getStatusBadgeClass(order.status)}">${order.status}</span></td>
+                    <td><span class="badge ${getPaymentBadgeClass(order.paymentStatus)}">${order.paymentStatus}</span></td>
+                    <td>
+                        <button class="btn btn-info" onclick="viewOrderDetail(${order.id})">查看</button>
+                    </td>
+                `;
+                orderList.appendChild(tr);
+            });
+        }
+
+        // 加载经销商对账明细
+        function loadDealerReconciliation() {
+            // 显示默认对账结果
+            filterDealerReconciliation();
+        }
+
+        // 筛选经销商对账明细
+        function filterDealerReconciliation() {
+            const startDate = document.getElementById('dealer-reconciliation-filter-start').value;
+            const endDate = document.getElementById('dealer-reconciliation-filter-end').value;
+
+            const filteredOrders = systemData.orders.filter(order => {
+                const orderDate = new Date(order.createTime);
+                const start = startDate ? new Date(startDate) : null;
+                const end = endDate ? new Date(endDate) : null;
+                
+                return order.dealer === currentUser.username &&
+                       (!start || orderDate >= start) &&
+                       (!end || orderDate <= end);
+            });
+
+            const resultDiv = document.getElementById('dealer-reconciliation-result');
+            
+            let html = `
+                <h3>对账明细</h3>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>订单号</th>
+                            <th>下单时间</th>
+                            <th>总金额</th>
+                            <th>订单状态</th>
+                            <th>付款状态</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+
+            let totalAmount = 0;
+            let paidAmount = 0;
+            let unpaidAmount = 0;
+
+            filteredOrders.forEach(order => {
+                totalAmount += order.totalAmount;
+                if (order.paymentStatus === '已到账') {
+                    paidAmount += order.totalAmount;
+                } else {
+                    unpaidAmount += order.totalAmount;
+                }
+
+                html += `
+                    <tr>
+                        <td>${order.orderId}</td>
+                        <td>${order.createTime}</td>
+                        <td>¥${order.totalAmount.toFixed(2)}</td>
+                        <td><span class="badge ${getStatusBadgeClass(order.status)}">${order.status}</span></td>
+                        <td><span class="badge ${getPaymentBadgeClass(order.paymentStatus)}">${order.paymentStatus}</span></td>
+                    </tr>
+                `;
+            });
+
+            html += `
+                    </tbody>
+                </table>
+                <div class="order-summary">
+                    <h3>汇总</h3>
+                    <div class="row">
+                        <span>总订单数:</span>
+                        <span>${filteredOrders.length}</span>
+                    </div>
+                    <div class="row">
+                        <span>总金额:</span>
+                        <span>¥${totalAmount.toFixed(2)}</span>
+                    </div>
+                    <div class="row">
+                        <span>已付款金额:</span>
+                        <span>¥${paidAmount.toFixed(2)}</span>
+                    </div>
+                    <div class="row">
+                        <span>未付款金额:</span>
+                        <span>¥${unpaidAmount.toFixed(2)}</span>
+                    </div>
+                </div>
+            `;
+
+            resultDiv.innerHTML = html;
+        }
+
+        // 初始化系统
+        initSystem();
+    </script>
+</body>
+</html>
